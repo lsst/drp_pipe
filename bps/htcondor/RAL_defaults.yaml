@@ -1,0 +1,26 @@
+# These are the default configs for running remote HTCondor workflows
+# at RAL.
+#
+# Use it by adding
+#
+# includeConfigs:
+#   - eups://drp_pipe/bps/htcondor/RAL_defaults.yaml
+#
+# (with no outer indentation) to your BPS config file.
+
+## TODO DM-56621: Replace eups:// with resource://
+
+includeConfigs:
+  # Include baseline configs that apply to all remote sites.
+  - eups://drp_pipe/bps/htcondor/remote_baseline.yaml
+  # Clustering and caching for RAL.
+  - eups://drp_pipe/bps/clustering/LSSTCam/DRP-warp-coadd-clustering.yaml
+  - eups://drp_pipe/bps/caching/LSSTCam/RAL/DRP-caching.yaml
+
+# Other site-specific configs.
+site:
+  RAL:
+    nodeset: "RAL"
+    memoryLimit: 1_056_000
+
+computeSite: RAL
