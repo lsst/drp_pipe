@@ -502,6 +502,8 @@ tasks:
       connections.wcs: visit_image.wcs
       connections.coaddExposures: template_coadd
       connections.template: template_detector
+      # TODO: DM-57338 remove doMaskPsfDiscontinuities once validated
+      doMaskPsfDiscontinuities: false
   subtractImages:
     class: lsst.ip.diffim.subtractImages.AlardLuptonSubtractTask
     config:
