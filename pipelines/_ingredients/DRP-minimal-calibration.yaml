@@ -136,6 +136,8 @@ tasks:
       connections.coaddName: goodSeeing
       connections.coaddExposures: goodSeeingCoadd
       connections.template: goodSeeingDiff_templateExp
+      # TODO: DM-57338 remove doMaskPsfDiscontinuities once validated
+      doMaskPsfDiscontinuities: false
   subtractImages:
     class: lsst.ip.diffim.subtractImages.AlardLuptonSubtractTask
     config:
