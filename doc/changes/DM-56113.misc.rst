@@ -1,0 +1,5 @@
+* Added includeConfigs for htcondor remote submission to IN2P3, LANCS, and RAL and includeConfig for SLAC.
+* Added clustering and caching configs for LANCS and RAL.
+* Added example bps yaml for remote submission.
+* Added clustering config that combines warps+coadd generation to take advantage of caching.
+* Updates to LSSTCam/usdf/DRP-caching.yaml to take advantage of improved enviroment variable handling in DM-53944.
