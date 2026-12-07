@@ -8,7 +8,7 @@ formatters:
     parameters:
       recipe: lossy16
   visit_image:
-    formatter: lsst.images.formatters.GenericFormatter
+    formatter: tadpl.formatters.GenericFormatter
     parameters:
       recipe: lossy16
   legacy_deep_coadd:
@@ -16,7 +16,7 @@ formatters:
     parameters:
       recipe: lossy16
   deep_coadd:
-    formatter: lsst.images.formatters.GenericFormatter
+    formatter: tadpl.formatters.GenericFormatter
     parameters:
       recipe: lossy16
   template_coadd:
@@ -33,6 +33,6 @@ formatters:
     parameters:
       recipe: lossy16
   difference_image:
-    formatter: lsst.images.formatters.GenericFormatter
+    formatter: tadpl.formatters.GenericFormatter
     parameters:
       recipe: lossy16
