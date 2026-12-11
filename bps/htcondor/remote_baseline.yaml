@@ -37,6 +37,7 @@ postEnvSetup: >-
     gfal-copy ${shared_qg} ${local_qg}.$$.tmp;
     ls -lart ${LSST_LOCAL_SCRATCH_DIR};
     ln ${local_qg}.$$.tmp ${local_qg};
+    rm ${local_qg}.$$.tmp;
   fi;
   ls -lart ${LSST_LOCAL_SCRATCH_DIR};
 
