@@ -1,0 +1,1 @@
+* Added line to postEnvSetup for remote submissions to delete temporary .qg file
