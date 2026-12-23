@@ -1,0 +1,66 @@
+description: >
+  LSSTCam DRP pipeline with the PSF models refit by a single AIPSF + Gaussian
+  process (TURBO-GP) fit over the full focal plane of each visit, instead of
+  one PixelGrid fit per detector.  The per-detector refit tasks of the base
+  pipeline are replaced by the visit-level refitPsfModel task, which writes
+  the same refit_psf_models / refit_psf_star datasets consumed by
+  updateVisitSummary.  The AIPSF checkpoint file is taken from the
+  AIPSF_MODEL_FILE environment variable at config time.
+instrument: lsst.obs.lsst.LsstCam
+imports:
+  - location: resource://lsst.drp.pipe/resources/pipelines/_ingredients/LSSTCam/DRP.yaml
+    labeledSubsetModifyMode: EDIT
+    exclude:
+      - refitPsfModelDetector
+      - consolidateRefitPsfModelDetector
+tasks:
+  refitPsfModel:
+    class: lsst.pipe.tasks.finalizeCharacterization.FinalizeCharacterizationTask
+    config:
+      connections.srcs: single_visit_star_footprints
+      connections.calexps: preliminary_visit_image
+      connections.isolated_star_cats: isolated_star_association
+      connections.isolated_star_sources: isolated_star
+      connections.finalized_src_table: refit_psf_star
+      connections.finalized_psf_ap_corr_cat: refit_psf_models
+      fitPsfOverFocalPlane: true
+      python: |
+        import os
+        p = config.psf_determiner["piff"]
+        p.modelType = "aipsf"
+        p.aipsfModelFile = os.environ["AIPSF_MODEL_FILE"]
+        # The AIPSF encoder takes stamps of exactly the network grid size.
+        p.stampSize = 25
+        p.modelSize = 25
+        # Field angles (arcsec) are the common frame of all the detectors.
+        p.useCoordinates = "field"
+        # The LSSTCam finalize_characterization config override enables
+        # color, which the AIPSF model does not support.
+        p.useColor = False
+        # TURBO-GP interpolation of the latent space over the focal plane;
+        # the 2-point correlation function settings are in arcsec and match
+        # the astrometric turbulence fit (gaussianProcessesTurbulenceFit).
+        p.latentInterp = "gp"
+        p.gpOptimizer = "empirical-2pcf"
+        p.gpMaxSep = 1080.0
+        p.gpPixelSize = 20.0
+        p.gpApodWindow = "hann"
+        p.gpApodRadius = 1000.0
+        p.gpApodAnisotropy = "auto"
+        # Floor on the latent uncertainties (the latents are standardized
+        # by the network); tune with the z_meas_i vs z_i columns of
+        # refit_psf_star.
+        p.gpWhiteNoise = 0.2
+        # Each outlier-rejection iteration re-solves one Gaussian process
+        # per latent component over the whole visit.
+        p.piffMaxIter = 3
+subsets:
+  refitPsfModelFov:
+    subset:
+      - refitPsfModel
+    description: |
+      The full-focal-plane PSF refit of each visit.  Run it before
+      step2d-recalibrate-visits (from which the per-detector refit tasks are
+      excluded), whose updateVisitSummary consumes its outputs.
+
+      A visit constraint may be used for sharding.

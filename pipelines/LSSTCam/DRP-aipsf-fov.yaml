@@ -1,0 +1,4 @@
+description: LSSTCam DRP pipeline with a full-focal-plane AIPSF + TURBO-GP PSF refit
+instrument: lsst.obs.lsst.LsstCam
+imports:
+  - location: resource://lsst.drp.pipe/resources/pipelines/_ingredients/LSSTCam/DRP-aipsf-fov.yaml
