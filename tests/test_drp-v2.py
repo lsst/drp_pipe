@@ -281,6 +281,9 @@ class DrpV2TestCase(unittest.TestCase):
             ("measureObjectUnforced", "sourceTableHandles"),
             # Use deep_coadd instead of deep_coadd_preliminary for WCS.
             ("measureObjectForced", "refWcs"),
+            # Use deep_coadd_predetection instead of deep_coadd to find the
+            # patches.
+            ("makeHealSparsePropertyMaps", "coadd_exposures"),
         }
         correspondence_filename = os.path.join(
             TEST_DIR, "migration_data", "LSSTComCam", "DRP-v2.json"
@@ -386,6 +389,18 @@ class DrpV2TestCase(unittest.TestCase):
         # regex isn't preventing this test from doing anything.
         self.assertIn(("calibrateImage", ["id_generator"]), release_id_options)
         self.assertIn(("detectCoaddPeaks", ["idGenerator"]), release_id_options)
+
+    def test_property_map_coadds(self):
+        """Test that the property maps depend on the coadds that the pipeline
+        makes, with and without cell-based coadds.
+        """
+        uri = os.path.join(PIPELINES_DIR, "LSSTCam", "DRP.yaml#makeHealSparsePropertyMaps")
+        for use_cell_coadds, expected in ((True, "deep_coadd"), (False, "deep_coadd_predetection")):
+            with self.subTest(use_cell_coadds=use_cell_coadds):
+                pipeline = Pipeline.from_uri(uri)
+                pipeline.addConfigOverride("parameters", "use_cell_coadds", use_cell_coadds)
+                node = pipeline.to_graph().tasks["makeHealSparsePropertyMaps"]
+                self.assertEqual(node.config.connections.coadd_exposures, expected)
 
     def test_astrometric_corrections(self):
         """Test that proper motions are not matched by ids of another catalog
