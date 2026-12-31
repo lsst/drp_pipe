@@ -288,7 +288,7 @@ tasks:
       connections.input_maps: deep_coadd_input_map
       connections.visit_summaries: visit_summary
       python: |
-        config.connections.coadd_exposures = "deep_coadd" if {parameters.use_cell_coadds} else "deep_coadd_predetection"
+        config.connections.coadd_exposures = "deep_coadd" if parameters.use_cell_coadds else "deep_coadd_predetection"
   computeObjectEpochs:
     class: lsst.drp.tasks.compute_object_epochs.ComputeObjectEpochsTask
     config:
