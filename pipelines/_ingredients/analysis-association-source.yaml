@@ -22,6 +22,10 @@ tasks:
       connections.outputName: analysis_source_association
       connections.visitTable: visit_table
       applyAstrometricCorrections: true
+      # The proper motions and parallaxes were fit to the stars of
+      # isolated_star_association, whose ids are not those of
+      # isolated_analysis_source_association.
+      astrometricCorrectionMatchRadius: 0.2
       maxObjects: 100000
   makeAnalysisSourceAssociationMetricTable:
     class: lsst.analysis.tools.tasks.MakeMetricTableTask
